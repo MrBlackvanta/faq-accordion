@@ -1,40 +1,4 @@
 #!/usr/bin/env node
-/**
- * import-svgs — find every .svg in the project tree, generate a TSX
- * component per file in src/components/icons/, regenerate the barrel
- * index.ts, then chain to scope-svg-ids.mjs so internal id="..." values
- * are scoped per-render via useId().
- *
- * Usage:
- *   node scripts/import-svgs.mjs
- *
- * Behaviour:
- *   - Walks the project tree, skipping node_modules / .next / .git / dist /
- *     build / out / coverage / .turbo / .vercel / .cache and the output dir
- *     itself.
- *   - For each .svg found:
- *       - filename → PascalCase + "SVG" suffix
- *         (background-pattern.svg → BackgroundPatternSVG.tsx)
- *       - emits a default-exported function component
- *       - drops inline width/height; synthesises viewBox from them if
- *         absent so the consumer sizes the icon via className
- *       - spreads React.SVGProps<SVGSVGElement> after declared attrs so
- *         props can override
- *   - Regenerates src/components/icons/index.ts as a sorted barrel of
- *     every .tsx in that directory.
- *   - Runs scripts/scope-svg-ids.mjs on the generated files (spawned as a
- *     child process — leaves the existing script untouched and still
- *     usable standalone).
- *
- * Source .svg files are never modified or moved.
- *
- * Caveats:
- *   - Regex-based, not a real XML parser. Standard FrontendMentor icons
- *     are simple enough that this is fine, but exotic SVGs (CDATA,
- *     <style>, <foreignObject>, inline style="...") may need manual
- *     cleanup afterwards.
- *   - Existing TSX in src/components/icons is overwritten on each run.
- */
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -203,6 +167,7 @@ function main() {
       continue;
     }
 
+    // Overwrites any hand-edited component of the same name.
     fs.writeFileSync(outPath, buildComponent(componentName, jsx));
     generated.push(outPath);
     console.log(`✓ ${rel} → src/components/icons/${componentName}.tsx`);

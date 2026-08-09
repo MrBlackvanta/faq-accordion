@@ -23,26 +23,30 @@
 
     @apply font-work-sans;
   }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
 }
 
-@utility display {
+@utility v-display {
   @apply text-display-sm sm:text-display-lg leading-none font-bold tracking-normal;
 }
 
-@utility title {
+@utility v-title {
   @apply text-base leading-none font-semibold tracking-normal sm:text-lg;
 }
 
-@utility body {
+@utility v-body {
   @apply text-sm leading-normal font-normal tracking-normal sm:text-base;
 }
 
-@utility focus-visible-ring {
-  @apply focus-visible:ring-pink focus-visible:ring-offset-pink focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none;
+@utility v-focus-visible-ring {
+  @apply focus-visible:outline-pink focus-visible:outline-4;
 }
 
-@utility footer-link {
-  @apply text-dark-purple focus-visible-ring rounded-xs font-bold;
+@utility v-footer-link {
+  @apply text-dark-purple v-focus-visible-ring rounded-xs font-bold;
 }
 
 @media (prefers-reduced-motion: no-preference) {

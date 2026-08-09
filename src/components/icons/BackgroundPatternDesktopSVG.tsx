@@ -1,14 +1,6 @@
-"use client";
-
-import { useId } from "react";
-
 export default function BackgroundPatternDesktopSVG(
   props: React.SVGProps<SVGSVGElement>,
 ) {
-  const uid = useId();
-  const id = (key: string) => `${uid}-${key}`;
-  const ref = (key: string) => `url(#${id(key)})`;
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -16,7 +8,7 @@ export default function BackgroundPatternDesktopSVG(
       viewBox="0 0 1440 320"
       {...props}
     >
-      <g clipPath={ref("a")}>
+      <g clipPath="url(#background-pattern-desktop-clip)">
         <path fill="#301534" d="M0 0h1440v320H0z" />
         <path
           stroke="#AD28EB"
@@ -26,7 +18,7 @@ export default function BackgroundPatternDesktopSVG(
         />
       </g>
       <defs>
-        <clipPath id={id("a")}>
+        <clipPath id="background-pattern-desktop-clip">
           <path fill="#fff" d="M0 0h1440v320H0z" />
         </clipPath>
       </defs>

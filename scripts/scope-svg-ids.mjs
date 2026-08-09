@@ -1,27 +1,4 @@
 #!/usr/bin/env node
-/**
- * scope-svg-ids — rewrites an SVG React component so its internal ids are
- * scoped per-render via React's useId() hook. Prevents collisions when the
- * same exported SVG (or two different SVGs that both use id="a") end up on
- * the same page.
- *
- * Usage:
- *   node scripts/scope-svg-ids.mjs <file.tsx> [more files...]
- *   pnpm scope-svg src/components/icons/*.tsx
- *
- * What it does:
- *   - collects every id="X" declared inside the file
- *   - rewrites   id="X"             -> id={id('X')}
- *   - rewrites   xlinkHref="#X"     -> xlinkHref={`#${id('X')}`}
- *   - rewrites   href="#X"          -> href={`#${id('X')}`}
- *   - rewrites   attr="url(#X)"     -> attr={ref('X')}
- *   - injects    'use client' + useId import + helper setup in the component
- *
- * Caveats:
- *   - the file must be a default-exported function component
- *   - params must not use object destructuring with braces (keeps the regex simple)
- *   - run prettier afterwards if you want tidy formatting
- */
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -70,33 +47,27 @@ function transform(source) {
 
   let out = source;
 
-  // id="X"  ->  id={id('X')}
   out = out.replace(
     /\bid="([^"]+)"/g,
     (_, v) => `id={id(${JSON.stringify(v)})}`,
   );
 
-  // xlinkHref="#X"  ->  xlinkHref={`#${id('X')}`}
   out = out.replace(/\bxlinkHref="#([^"]+)"/g, (m, v) =>
     declaredIds.has(v) ? `xlinkHref={\`#\${id(${JSON.stringify(v)})}\`}` : m,
   );
 
-  // href="#X" (modern SVG 2)  ->  href={`#${id('X')}`}
   out = out.replace(/(\s)href="#([^"]+)"/g, (m, ws, v) =>
     declaredIds.has(v) ? `${ws}href={\`#\${id(${JSON.stringify(v)})}\`}` : m,
   );
 
-  // attr="url(#X)"  ->  attr={ref('X')}
   out = out.replace(/(\b\w+)="url\(#([^)]+)\)"/g, (m, attr, v) =>
     declaredIds.has(v) ? `${attr}={ref(${JSON.stringify(v)})}` : m,
   );
 
-  // 'use client' directive
   if (!/^\s*['"]use client['"]/.test(out)) {
     out = `'use client';\n\n${out}`;
   }
 
-  // useId import (merge into existing react import if present)
   if (!/import\s*\{[^}]*\buseId\b[^}]*\}\s*from\s*['"]react['"]/.test(out)) {
     const reactImport = /import\s*\{([^}]*)\}\s*from\s*['"]react['"]/;
     if (reactImport.test(out)) {
@@ -116,7 +87,6 @@ function transform(source) {
     }
   }
 
-  // Inject hook setup at the top of the component body
   if (!/const\s+uid\s*=\s*useId\(\)/.test(out)) {
     const hookSetup =
       `\n  const uid = useId();\n` +

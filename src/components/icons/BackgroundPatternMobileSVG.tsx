@@ -1,14 +1,6 @@
-"use client";
-
-import { useId } from "react";
-
 export default function BackgroundPatternMobileSVG(
   props: React.SVGProps<SVGSVGElement>,
 ) {
-  const uid = useId();
-  const id = (key: string) => `${uid}-${key}`;
-  const ref = (key: string) => `url(#${id(key)})`;
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -16,7 +8,7 @@ export default function BackgroundPatternMobileSVG(
       viewBox="0 0 375 232"
       {...props}
     >
-      <g clipPath={ref("a")}>
+      <g clipPath="url(#background-pattern-mobile-clip)">
         <path fill="#301534" d="M0 0h375v232H0z" />
         <path
           stroke="#AD28EB"
@@ -26,7 +18,7 @@ export default function BackgroundPatternMobileSVG(
         />
       </g>
       <defs>
-        <clipPath id={id("a")}>
+        <clipPath id="background-pattern-mobile-clip">
           <path fill="#fff" d="M0 0h375v232H0z" />
         </clipPath>
       </defs>

@@ -14,10 +14,28 @@ const workSans = Work_Sans({
   display: "swap",
 });
 
+const title = "FAQ Accordion";
+const description =
+  "Frontend Mentor FAQ Accordion challenge built with Next.js and TypeScript.";
+
 export const metadata: Metadata = {
-  title: "FAQ Accordion",
-  description:
-    "Frontend Mentor FAQ Accordion challenge built with Next.js and TypeScript.",
+  metadataBase: new URL("https://vanta-faq-accordion.netlify.app"),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title,
+    description,
+    url: "/",
+    siteName: title,
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title,
+    description,
+  },
   icons: {
     icon: [{ url: "/favicon.ico" }, { url: "/icon.png", type: "image/png" }],
     apple: [{ url: "/apple-icon.png" }],
@@ -27,7 +45,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#F7F2F8",
+  themeColor: "#F9F0FF",
 };
 
 export default function RootLayout({

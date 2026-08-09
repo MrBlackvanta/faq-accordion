@@ -69,7 +69,7 @@ Lesson: `overflow: hidden` clips _everything_ inside, including outlines that wo
 
 **Hydration mismatches aren't always your code.** First time I hit React's "tree hydrated but some attributes... didn't match" warning, the diff showed `data-atm-ext-installed="1.30.01"` on `<body>` — injected by a browser extension between the server response arriving and React hydrating. Verified in incognito (warning gone), confirmed it wasn't a code bug. The escape hatch when extensions stamp `<html>` or `<body>` is `suppressHydrationWarning` on that single element — but only after confirming the cause, never as a reflexive silencer.
 
-**Tailwind v4 type presets via `@utility`, with size tokens in `@theme`.** Lifting the brand display sizes into theme tokens (`--text-display-sm`, `--text-display-lg`) keeps `@utility display` free of magic values:
+**Tailwind v4 type presets via `@utility`, with size tokens in `@theme`.** Lifting the brand display sizes into theme tokens (`--text-display-sm`, `--text-display-lg`) keeps `@utility v-display` free of magic values:
 
 ```css
 @theme {
@@ -77,7 +77,7 @@ Lesson: `overflow: hidden` clips _everything_ inside, including outlines that wo
   --text-display-lg: 3.5rem;
 }
 
-@utility display {
+@utility v-display {
   @apply text-display-sm sm:text-display-lg leading-none font-bold;
 }
 ```
