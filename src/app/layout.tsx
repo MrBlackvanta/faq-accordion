@@ -19,7 +19,7 @@ const description =
   "Frontend Mentor FAQ Accordion challenge built with Next.js and TypeScript.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://vanta-faq-accordion.netlify.app"),
+  metadataBase: new URL("https://faq-accordion.abdelrhman-ahmed8881.workers.dev"),
   title,
   description,
   alternates: { canonical: "/" },

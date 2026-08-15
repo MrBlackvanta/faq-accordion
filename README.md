@@ -21,7 +21,8 @@ This is a solution to the [FAQ Accordion challenge on Frontend Mentor](https://w
 ### Links
 
 - Solution URL: [GitHub](https://github.com/MrBlackvanta/faq-accordion)
-- Live Site URL: [Netlify](https://vanta-faq-accordion.netlify.app)
+- Live Site URL: [Cloudflare](https://faq-accordion.abdelrhman-ahmed8881.workers.dev)
+- Mirror: [Netlify](https://vanta-faq-accordion.netlify.app)
 
 ## My process
 
