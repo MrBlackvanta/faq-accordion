@@ -19,7 +19,9 @@ const description =
   "Frontend Mentor FAQ Accordion challenge built with Next.js and TypeScript.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://faq-accordion.abdelrhman-ahmed8881.workers.dev"),
+  metadataBase: new URL(
+    "https://faq-accordion.abdelrhman-ahmed8881.workers.dev",
+  ),
   title,
   description,
   alternates: { canonical: "/" },
@@ -55,7 +57,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${workSans.variable} antialiased`}>
-      <body className="bg-light-pink flex min-h-dvh w-full flex-col items-center justify-between">
+      <body className="bg-light-pink relative flex min-h-dvh w-full flex-col items-center justify-between">
         <BackgroundPatternMobileSVG
           className="absolute top-0 left-0 sm:hidden"
           aria-hidden="true"

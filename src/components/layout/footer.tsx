@@ -1,6 +1,6 @@
 export default function Footer() {
   return (
-    <footer className="text-dark-purple z-1 w-full px-9 pb-4 text-center text-xs sm:text-sm lg:p-0">
+    <footer className="text-dark-purple absolute inset-x-0 bottom-0 z-1 px-9 pb-4 text-center text-xs sm:text-sm lg:p-0">
       Challenge by{" "}
       <a
         href="https://www.frontendmentor.io?ref=challenge"
