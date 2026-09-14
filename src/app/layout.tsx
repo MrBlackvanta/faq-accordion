@@ -17,7 +17,7 @@ const workSans = Work_Sans({
 
 const title = "FAQ Accordion";
 const description =
-  "Frontend Mentor FAQ Accordion challenge built with Next.js and TypeScript.";
+  "Answers to the questions people ask most, in an accordion that opens one panel at a time and works entirely from the keyboard.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
