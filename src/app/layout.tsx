@@ -5,6 +5,7 @@ import {
 import Footer from "@/components/layout/footer";
 import type { Metadata, Viewport } from "next";
 import { Work_Sans } from "next/font/google";
+import { SITE_URL } from "@/app/site";
 import "./globals.css";
 
 const workSans = Work_Sans({
@@ -19,9 +20,7 @@ const description =
   "Frontend Mentor FAQ Accordion challenge built with Next.js and TypeScript.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    "https://faq-accordion.abdelrhman-ahmed8881.workers.dev",
-  ),
+  metadataBase: new URL(SITE_URL),
   title,
   description,
   alternates: { canonical: "/" },
