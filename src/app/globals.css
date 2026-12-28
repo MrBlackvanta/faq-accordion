@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source not "../../*.md";
+@source not "../../lint";
 
 @theme {
   --color-white: hsl(0, 0%, 100%);
@@ -9,19 +11,24 @@
 
   --color-light-gray: hsl(0, 0%, 89%);
 
-  --font-work-sans: "Work Sans", sans-serif;
-
   --text-display-sm: 2rem;
   --text-display-lg: 3.5rem;
 
   --shadow-card: 0px 32px 56px rgba(80, 0, 118, 0.1);
 }
 
+@theme inline {
+  --font-sans: var(--font-work-sans);
+}
+
 @layer base {
   html {
     interpolate-size: allow-keywords;
+    overflow-y: scroll;
+  }
 
-    @apply font-work-sans;
+  button:not(:disabled) {
+    @apply cursor-pointer;
   }
 
   summary::-webkit-details-marker {
@@ -30,7 +37,7 @@
 }
 
 @utility v-display {
-  @apply text-display-sm sm:text-display-lg leading-none font-bold tracking-normal;
+  @apply text-display-sm leading-none font-bold tracking-normal sm:text-display-lg;
 }
 
 @utility v-title {
@@ -42,11 +49,11 @@
 }
 
 @utility v-focus-visible-ring {
-  @apply focus-visible:outline-pink focus-visible:outline-4;
+  @apply focus-visible:outline-4 focus-visible:outline-pink;
 }
 
 @utility v-footer-link {
-  @apply text-dark-purple v-focus-visible-ring rounded-xs font-bold;
+  @apply rounded-xs font-bold text-dark-purple v-focus-visible-ring;
 }
 
 @media (prefers-reduced-motion: no-preference) {

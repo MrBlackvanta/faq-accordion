@@ -1,10 +1,8 @@
-#!/usr/bin/env node
-
-import fs from 'node:fs';
-import path from 'node:path';
+import fs from "node:fs";
+import path from "node:path";
 
 function expandGlob(pattern) {
-  if (!pattern.includes('*')) return [pattern];
+  if (!pattern.includes("*")) return [pattern];
 
   const dir = path.dirname(pattern);
   const fileGlob = path.basename(pattern);
@@ -12,9 +10,9 @@ function expandGlob(pattern) {
   if (!fs.existsSync(dir)) return [];
 
   const re = new RegExp(
-    '^' +
-      fileGlob.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') +
-      '$',
+    "^" +
+      fileGlob.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*") +
+      "$",
   );
 
   return fs
@@ -27,12 +25,12 @@ const args = process.argv.slice(2);
 const files = args.flatMap(expandGlob);
 
 if (args.length === 0) {
-  console.error('Usage: node scripts/scope-svg-ids.mjs <file.tsx> [...]');
+  console.error("Usage: node scripts/scope-svg-ids.mjs <file.tsx> [...]");
   process.exit(1);
 }
 
 if (files.length === 0) {
-  console.error(`No files matched: ${args.join(', ')}`);
+  console.error(`No files matched: ${args.join(", ")}`);
   process.exit(1);
 }
 
@@ -73,11 +71,11 @@ function transform(source) {
     if (reactImport.test(out)) {
       out = out.replace(reactImport, (_, named) => {
         const items = named
-          .split(',')
+          .split(",")
           .map((s) => s.trim())
           .filter(Boolean);
-        if (!items.includes('useId')) items.push('useId');
-        return `import { ${items.join(', ')} } from 'react'`;
+        if (!items.includes("useId")) items.push("useId");
+        return `import { ${items.join(", ")} } from 'react'`;
       });
     } else {
       out = out.replace(
@@ -98,7 +96,7 @@ function transform(source) {
       return {
         source,
         changed: false,
-        reason: 'could not find `export default function NAME(...) {`',
+        reason: "could not find `export default function NAME(...) {`",
       };
     }
     out = out.replace(fnSignature, `$1${hookSetup}`);
@@ -117,7 +115,7 @@ for (const input of files) {
     continue;
   }
 
-  const source = fs.readFileSync(resolved, 'utf8');
+  const source = fs.readFileSync(resolved, "utf8");
   const result = transform(source);
 
   if (!result.changed) {

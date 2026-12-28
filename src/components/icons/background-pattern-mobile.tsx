@@ -1,4 +1,4 @@
-export default function BackgroundPatternMobileSVG(
+export default function BackgroundPatternMobile(
   props: React.SVGProps<SVGSVGElement>,
 ) {
   return (

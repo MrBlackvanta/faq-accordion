@@ -1,4 +1,4 @@
-export default function BackgroundPatternDesktopSVG(
+export default function BackgroundPatternDesktop(
   props: React.SVGProps<SVGSVGElement>,
 ) {
   return (

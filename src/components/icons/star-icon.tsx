@@ -1,4 +1,4 @@
-export default function StarSVG(props: React.SVGProps<SVGSVGElement>) {
+export default function StarIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

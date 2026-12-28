@@ -1,11 +1,11 @@
+import { SITE_URL } from "@/app/site";
 import {
-  BackgroundPatternDesktopSVG,
-  BackgroundPatternMobileSVG,
+  BackgroundPatternDesktop,
+  BackgroundPatternMobile,
 } from "@/components/icons";
 import Footer from "@/components/layout/footer";
 import type { Metadata, Viewport } from "next";
 import { Work_Sans } from "next/font/google";
-import { SITE_URL } from "@/app/site";
 import "./globals.css";
 
 const workSans = Work_Sans({
@@ -56,12 +56,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${workSans.variable} antialiased`}>
-      <body className="bg-light-pink relative flex min-h-dvh w-full flex-col items-center justify-between">
-        <BackgroundPatternMobileSVG
+      <body className="relative flex min-h-dvh w-full flex-col items-center justify-between bg-light-pink">
+        <BackgroundPatternMobile
           className="absolute top-0 left-0 sm:hidden"
           aria-hidden="true"
         />
-        <BackgroundPatternDesktopSVG
+        <BackgroundPatternDesktop
           className="absolute top-0 left-0 hidden sm:block"
           aria-hidden="true"
         />
