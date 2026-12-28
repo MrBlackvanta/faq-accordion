@@ -1,4 +1,4 @@
-import { SITE_URL } from "@/app/site";
+import { SITE_NAME, SITE_URL } from "@/app/site";
 import {
   BackgroundPatternDesktop,
   BackgroundPatternMobile,
@@ -15,9 +15,16 @@ const workSans = Work_Sans({
   display: "swap",
 });
 
-const title = "FAQ Accordion";
+const title = `${SITE_NAME} | Frequently asked questions`;
 const description =
-  "Answers to the questions people ask most, in an accordion that opens one panel at a time and works entirely from the keyboard.";
+  "What Journeywork is, what it costs, whether its projects can go in a portfolio, and where to get help when a challenge has you stuck.";
+
+const shareImage = {
+  url: "/opengraph-image.jpg",
+  width: 1200,
+  height: 630,
+  alt: `The ${SITE_NAME} name beside its list of frequently asked questions, with the first answer open.`,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -28,14 +35,16 @@ export const metadata: Metadata = {
     title,
     description,
     url: "/",
-    siteName: title,
+    siteName: SITE_NAME,
     locale: "en_US",
     type: "website",
+    images: [shareImage],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title,
     description,
+    images: [shareImage],
   },
   icons: {
     icon: [{ url: "/favicon.ico" }, { url: "/icon.png", type: "image/png" }],

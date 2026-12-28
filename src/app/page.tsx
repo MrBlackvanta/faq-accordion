@@ -5,7 +5,7 @@ export default function Home() {
   const { title, questions } = data;
 
   return (
-    <main className="z-1 grid flex-1 place-items-center px-6 text-dark-purple">
+    <main className="z-1 grid flex-1 place-items-center px-6 py-12 text-dark-purple">
       <section
         className="w-full max-w-150 space-y-6 rounded-lg border border-light-gray bg-white p-6 shadow-card sm:space-y-8 sm:rounded-2xl sm:p-10"
         aria-labelledby="faq-heading"
